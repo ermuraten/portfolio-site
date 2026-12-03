@@ -45,8 +45,8 @@ for path, doc in docs.items():
         if url.fragment and target in docs and unquote(url.fragment) not in docs[target].ids:
             errors.append(f'Fehlender Anker {path.relative_to(ROOT)}: {link}')
 projects = json.loads((ROOT / 'data/projects.json').read_text())
-assert len(projects) == 50 and len(files) == 52
-assert len({p['slug'] for p in projects}) == 50
+assert len(projects) == 65 and len(files) == 67
+assert len({p['slug'] for p in projects}) == 65
 for p in projects:
     assert (ROOT / 'projekte' / p['slug'] / 'index.html').exists()
     for b in p['bilder']:
