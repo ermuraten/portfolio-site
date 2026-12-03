@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="light dark">
   <title>Datenschutz – Murat Eren</title>
   <meta name="description" content="Datenschutz der Portfolio-Seite von Murat Eren.">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <script>(function(){try{var t=localStorage.getItem('portfolio-theme');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t;}catch(e){}})();</script>
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-<header class="site-header wrap"><a class="brand" href="index.html"><span class="monogram" aria-hidden="true">ME</span><span>Murat Eren</span></a><nav aria-label="Hauptnavigation"><a href="index.html#projekte">Projekte</a><a href="index.html#kontakt">Kontakt</a></nav></header>
+<header class="site-header wrap"><a class="brand" href="index.html"><span class="monogram" aria-hidden="true">ME</span><span>Murat Eren</span></a><nav aria-label="Hauptnavigation"><a href="index.html#projekte">Projekte</a><a href="index.html#kontakt">Kontakt</a></nav><button class="theme-toggle" type="button" aria-label="Dunkelmodus einschalten" hidden><span aria-hidden="true">☾</span></button></header>
 <main id="inhalt" class="privacy wrap">
   <h1>Datenschutz</h1>
   <h2>Keine Cookies, kein Tracking</h2>
@@ -22,6 +23,7 @@
   <h2>Kontakt per E-Mail</h2>
   <p>Bei Kontakt per E-Mail werden die übermittelten Angaben zur Bearbeitung der Nachricht verwendet.</p>
   <span class="email-slot">E-Mail per JavaScript</span>
+<p class="theme-privacy">Die gewählte Farbdarstellung wird nur in diesem Browser (localStorage) gespeichert.</p>
 </main>
 <footer class="site-footer wrap"><span>© 2026 Murat Eren</span><a href="index.html">Murat Eren</a></footer>
 </body>

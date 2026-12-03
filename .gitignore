@@ -2,3 +2,6 @@ raw/
 .orkestra/
 CONTENT.md
 .DS_Store
+data/
+.protected-hashes.json
+PRUEFBERICHT.md
