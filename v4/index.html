@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#121417">
+  <title>Die Passage · Murat Eren</title>
+  <link rel="icon" href="../favicon.svg">
+  <link rel="stylesheet" href="passage.css?rev=74526cd3645f">
+  <script type="importmap">{"imports":{"./activities.js":"./activities.js?rev=2f2ae2650677","./archive.js":"./archive.js?rev=a4603f25d22f","./district.js":"./district.js?rev=f5f0d6b9f64a","./fountain.js":"./fountain.js?rev=f129a8932735","./objects.js":"./objects.js?rev=21b56ca79c03","./projects.js":"./projects.js?rev=71cedba37d76","./promenade.js":"./promenade.js?rev=c71ee609d4b9","./quest.js":"./quest.js?rev=61b18b5915e4","./residents.js":"./residents.js?rev=97cce1b3c0f8","./sound.js":"./sound.js?rev=2d138acfc3a9","./street.js":"./street.js?rev=a32fe85b39ab","./town.js":"./town.js?rev=a0ff92addf41"}}</script>
+  <script type="module" src="passage.js?rev=e7e92d540f91"></script>
+<link rel="stylesheet" href="../v4/versions.css"><script defer src="../v4/versions.js" data-view="v4" data-default="v4"></script></head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="magnify" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.8"/><path d="M15 15l6 6M7 10h6m-3 3V7"/></symbol>
+  <symbol id="portal" viewBox="0 0 24 24"><path d="M4 21h16M6 21V4h11v17M6 4l8-2v20l-8-1m5-9v1"/></symbol>
+  <symbol id="atlas" viewBox="0 0 24 24"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zm7-3v17m6-14v17"/></symbol>
+  <symbol id="note" viewBox="0 0 24 24"><path d="M9 17V6l11-3v12M9 9l11-3"/><ellipse cx="6" cy="18" rx="3" ry="2.3" fill="currentColor"/><ellipse cx="17" cy="15.5" rx="3" ry="2.3" fill="currentColor"/></symbol>
+  <symbol id="grid" viewBox="0 0 24 24"><path d="M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z"/></symbol>
+  <symbol id="volume" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8m3-11q6 7 0 14"/></symbol>
+  <symbol id="silent" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 9l6 6m0-6-6 6"/></symbol>
+  <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21q0-8 8-8t8 8"/></symbol>
+  <symbol id="arrow" viewBox="0 0 32 24"><path d="M2 12h28M22 5l8 7-8 7"/></symbol>
+  <symbol id="cross" viewBox="0 0 24 24"><path d="M5 5l14 14m0-14L5 19"/></symbol>
+  <symbol id="mail" viewBox="0 0 40 32"><path d="M2 4h36v24H2ZM2 5l18 13L38 5M3 27l12-12m10 0 12 12"/><circle cx="20" cy="17" r="5" fill="#792d20"/><circle cx="20" cy="17" r="2" fill="#d4ab65"/></symbol>
+  <symbol id="compass" viewBox="0 0 36 36"><circle cx="18" cy="18" r="14"/><path d="M18 1v6m0 22v6M1 18h6m22 0h6M10 26l5-11 11-5-5 11Z"/><path d="M15 15l11-5-5 11Z" fill="currentColor"/></symbol>
+  <symbol id="clockIcon" viewBox="0 0 24 24"><circle cx="12" cy="13" r="9"/><path d="M12 7v6l4 2M10 1h4m-2 0v3"/></symbol>
+</defs></svg>
+<main id="stage" aria-label="Begehbare Projektstraße">
+  <div id="still" hidden><img alt=""></div>
+  <canvas id="street" tabindex="-1" aria-label="Mit WASD spazieren, mit der Maus umsehen"></canvas>
+  <div class="lens"></div>
+  <canvas id="compassMap" hidden aria-label="Gassenplan mit Blickrichtung und Uhrmarkt"></canvas>
+  <div id="pins">
+    <button id="inspect" class="pin" aria-label="Schaufenster ansehen"><svg><use href="#magnify"/></svg><span>Ansehen</span></button>
+    <button id="enter" class="pin" aria-label="Geschäft betreten"><svg><use href="#portal"/></svg><span>Eintreten</span></button>
+    <button id="marketPin" class="pin" aria-label="In die Seitengasse gehen"><svg><use href="#clockIcon"/></svg><span>Gasse</span></button>
+    <button id="exitPin" class="pin" aria-label="Zur Straße" style="visibility:hidden"><svg><use href="#portal"/></svg><span>Zur Straße</span></button>
+    <button id="actionPin" class="pin" aria-label="Benutzen"><svg><use href="#clockIcon"/></svg><span></span></button>
+    <button id="clue" class="pin" hidden aria-label="Fundstück untersuchen"><svg><use href="#clockIcon"/></svg><span>Fundstück</span></button>
+  </div>
+</main>
+<header>
+  <button id="brand" aria-label="Zur ersten Vitrine">
+    <svg viewBox="0 0 70 70" class="crest" aria-hidden="true">
+      <g id="laurel" stroke-width="1"><path d="M37 64Q1 56 13 19M33 59C26 51 24 51 23 48Q24 55 33 59M24 55Q13 53 10 49Q13 56 24 55M18 50Q18 42 15 39Q14 44 18 50M13 44Q6 39 5 35Q5 42 13 44M11 36Q16 31 16 28Q10 30 11 36M10 31Q5 26 7 21Q10 24 10 31M13 22Q20 19 20 14Q14 16 13 22M14 18Q13 11 19 8Q18 14 14 18"/></g><use href="#laurel" transform="translate(70 0) scale(-1 1)"/>
+      <path d="M35 3l2 5 5 2-5 2-2 5-2-5-5-2 5-2Z" fill="currentColor" stroke="none"/>
+      <path d="M21 43h8m-4 0V22l10 20 10-20v21m-5 0h9M21 22h5l10 18M44 22h5M26 48h18M29 51h12"/>
+    </svg>
+    <span>Murat Eren<small>Projektpassage</small></span>
+  </button>
+  <div class="versions" aria-label="Ansicht">
+    <a href="../?v=3" data-view="v3" title="v3 · Lumen">v3</a>
+    <a href="./" data-view="v4" title="v4 · Passage">v4</a>
+    <button type="button" class="star" aria-label="Startansicht festlegen">☆</button>
+    <div class="vmenu" hidden><strong>Startansicht</strong>
+    <button data-set="v4">v4 · Passage</button><button data-set="v3">v3 · Lumen</button>
+    <button data-set="">Seitenstandard (v4)</button>
+    <small>Gilt für diesen Browser</small></div></div>
+  <nav aria-label="Hauptmenü">
+    <div class="audioBar"><button id="music" aria-label="Musikauswahl" title="Musikauswahl"><svg><use href="#note"/></svg></button>
+    <button id="sound" aria-label="Ton einschalten"><svg><use href="#silent"/></svg><span>Ton aus</span></button></div>
+    <button id="index" aria-label="Projektindex"><svg><use href="#grid"/></svg><span>Projektindex</span></button>
+    <button id="about" aria-label="Über mich"><svg><use href="#person"/></svg><span>Über mich</span></button>
+  </nav>
+</header>
+<footer>
+  <button id="quest"><svg><use href="#mail"/></svg><span><small>Der Uhrmacher</small><b>Brief öffnen</b></span></button>
+  <div class="walk">
+    <button id="prev" aria-label="Vorheriges Schaufenster"><kbd>A</kbd><svg><use href="#arrow"/></svg></button>
+    <button id="name" aria-label="Projekt ansehen"><small id="number"></small><strong></strong></button>
+    <button id="next" aria-label="Nächstes Schaufenster"><svg><use href="#arrow"/></svg><kbd>D</kbd></button>
+  </div>
+  <div class="roomNav" hidden>
+    <button id="outside" aria-label="Zurück auf die Straße"><svg><use href="#arrow"/></svg><span>Zur Straße</span></button>
+    <button id="interact"><small></small><strong></strong></button>
+  </div>
+  <div class="explore"><button id="map" aria-label="Stadtplan und Wetter" title="Stadtplan und Wetter"><svg><use href="#atlas"/></svg><span>Karte</span></button><button id="tour" aria-label="Spazieren" aria-pressed="false"><svg><use href="#compass"/></svg><span>Spazieren</span></button><button id="help" aria-label="Steuerung" title="Steuerung">?</button></div>
+</footer>
+<div id="cameraBar" hidden><select id="subject" aria-label="Fotomotiv"></select><button id="photoSound" class="outline" aria-label="Ton einschalten" title="Ton einschalten (M)"><svg aria-hidden="true"><use href="#silent"/></svg></button><button class="outline" id="photoExit">Fertig</button><button class="action" id="savePhoto">Foto speichern</button></div>
+<div id="stick" hidden aria-label="Zum Gehen ziehen"><span></span></div>
+<div id="hint" role="status"></div>
+<div id="secretTitle" role="status" hidden><small>Geheimer Ort entdeckt</small><strong>Das Archiv der Stunden</strong></div>
+<button id="skipReveal" hidden>Überspringen <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+<dialog id="panel" aria-labelledby="heading"><button class="close" aria-label="Schließen"><svg><use href="#cross"/></svg></button><div id="content"></div></dialog>
+<div id="loading"><span>Die Passage</span><i></i><div id="slowLoad">Die 3D-Welt wird geladen …<br><a href="../?v=3">Projekte direkt in v3 öffnen</a></div></div>
+<noscript><style>#loading{display:none}</style><a href="../?v=3" style="position:fixed;top:50%;left:10%;z-index:20">Alle Projekte ohne JavaScript öffnen</a></noscript>
+</body></html>

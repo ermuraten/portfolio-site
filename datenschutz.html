@@ -10,10 +10,17 @@
   <link rel="stylesheet" href="style.css">
   <script src="script.js" defer></script><script src="light.js" defer></script>
 <meta name="robots" content="noindex, nofollow">
-</head>
+<link rel="stylesheet" href="v4/versions.css"><script defer src="v4/versions.js" data-view="v3" data-default="v4"></script></head>
 <body>
 <a class="skip-link" href="#inhalt">Zum Inhalt</a>
-<header class="site-header wrap"><a class="brand" href="index.html"><span class="monogram" aria-hidden="true">ME</span><span>Murat Eren</span></a><nav aria-label="Hauptnavigation"><a href="index.html#projekte">Projekte</a><a href="index.html#kontakt">Kontakt</a></nav><button class="room-switch" type="button" aria-pressed="false" hidden><span class="room-switch-track" aria-hidden="true"><span></span></span><span class="room-switch-label">Raumlicht</span></button></header>
+<header class="site-header wrap"><a class="brand" href="index.html?v=3"><span class="monogram" aria-hidden="true">ME</span><span>Murat Eren</span></a><nav aria-label="Hauptnavigation"><a href="index.html#projekte">Projekte</a><a href="index.html#kontakt">Kontakt</a></nav><div class="versions" aria-label="Ansicht">
+    <a href="?v=3" data-view="v3" title="v3 · Lumen">v3</a>
+    <a href="v4/" data-view="v4" title="v4 · Passage">v4</a>
+    <button type="button" class="star" aria-label="Startansicht festlegen">☆</button>
+    <div class="vmenu" hidden><strong>Startansicht</strong>
+    <button data-set="v4">v4 · Passage</button><button data-set="v3">v3 · Lumen</button>
+    <button data-set="">Seitenstandard (v4)</button>
+    <small>Gilt für diesen Browser</small></div></div><button class="room-switch" type="button" aria-pressed="false" hidden><span class="room-switch-track" aria-hidden="true"><span></span></span><span class="room-switch-label">Raumlicht</span></button></header>
 <main id="inhalt" class="privacy wrap">
   <h1>Datenschutz</h1>
   <h2>Keine Cookies, kein Tracking</h2>
@@ -23,8 +30,8 @@
   <h2>Kontakt per E-Mail</h2>
   <p>Bei Kontakt per E-Mail werden die übermittelten Angaben zur Bearbeitung der Nachricht verwendet.</p>
   <span class="email-slot">E-Mail per JavaScript</span>
-<p class="theme-privacy">Die Licht-Einstellungen (Raumlicht, Lampe) werden nur in diesem Browser (localStorage) gespeichert.</p>
+<p class="theme-privacy">Licht, Startansicht und der Spielstand des Uhrmacher-Rätsels werden nur in diesem Browser gespeichert (localStorage).</p>
 </main>
-<footer class="site-footer wrap"><span>© 2026 Murat Eren</span><a href="index.html">Murat Eren</a></footer>
+<footer class="site-footer wrap"><span>© 2026 Murat Eren</span><a href="index.html?v=3">Murat Eren</a></footer>
 </body>
 </html>
